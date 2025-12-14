@@ -1,13 +1,21 @@
 {
-  "name": "realtime-frontend",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "packageManager": "pnpm@10.16.1"
+	"name": "realtime-sdk",
+	"version": "1.0.0",
+	"description": "",
+	"main": "index.js",
+	"scripts": {
+		"build": "pnpm -r run build",
+		"test": "pnpm -r run test",
+		"lint": "pnpm biome lint .",
+		"format": "pnpm biome format . --write",
+		"typecheck": "pnpm -r run typecheck",
+		"postinstall": "pnpm build"
+	},
+	"keywords": [],
+	"author": "",
+	"license": "ISC",
+	"packageManager": "pnpm@10.16.1",
+	"devDependencies": {
+		"@biomejs/biome": "^2.3.8"
+	}
 }

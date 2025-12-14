@@ -139,3 +139,13 @@ dist
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
 .vite/
+
+# Biome/Vitest/TS
+.vitest/
+dist/
+build/
+*.tsbuildinfo
+
+# Node/Env
+node_modules/
+.env
