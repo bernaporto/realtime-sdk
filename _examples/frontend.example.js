@@ -1,16 +1,16 @@
 /* FRONTEND */
 
 /* client.ts */
-import { RTClient } from "realtime-sdk/client-react";
+import RTClient, { ConflictResolution, InMemoryStateAdapter, JsonSerializer, JWTAuthProvider, WebSocketDriver } from "realtime-sdk/client";
 
 export const client = new RTClient({
 	auth: {
-		provider: new RTClient.JWTAuthProvider({ token }),
+		provider: new JWTAuthProvider({ token }),
 		// ...other auth options
 	},
 	transport: {
-		driver: new RTClient.WebSocketDriver({ url: "wss://..." }),
-		serializer: new RTClient.JsonSerializer(),
+		driver: new WebSocketDriver({ url: "wss://..." }),
+		serializer: new JsonSerializer(),
 		// ...other transport options
 	},
 	lifecycle: {
@@ -20,8 +20,8 @@ export const client = new RTClient({
 		// ...other lifecycle handlers
 	},
 	state: {
-		adapter: new RTClient.InMemoryStateAdapter(),
-		conflictResolution: RTClient.ConflictResolution.LastWriteWins(),
+		adapter: new InMemoryStateAdapter(),
+		conflictResolution: ConflictResolution.LastWriteWins(),
 		// ...other state options
 	},
 });

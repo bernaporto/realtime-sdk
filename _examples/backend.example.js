@@ -1,15 +1,15 @@
-import { RTServer } from "realtime-sdk/server";
+import RTServer, { JsonSerializer, JWTAuthProvider, WebSocketDriver } from "realtime-sdk/server";
 import { db } from "./database";
 
 /* BACKEND */
 const server = new RTServer({
 	auth: {
-		provider: new RTServer.JWTAuthProvider({ token }),
+		provider: new JWTAuthProvider({ token }),
 		// ...other auth options
 	},
 	transport: {
-		driver: new RTServer.WebSocketDriver({ port: 8080 }),
-		serializer: new RTServer.JsonSerializer(),
+		driver: new WebSocketDriver({ port: 8080 }),
+		serializer: new JsonSerializer(),
 		// ...other transport options
 	},
 	lifecycle: {
@@ -19,7 +19,7 @@ const server = new RTServer({
 		// ...other lifecycle handlers
 	},
 	instrumentation: {
-		adapter: new OpenTelemetryAdapter(),
+		adapter: new CustomOpenTelemetryAdapter(),
 		// ...other instrumentation options
 	},
 	// ...other top-level options
