@@ -130,7 +130,9 @@ export class RTServer {
 		const message = this.serializer.decode<MessageEnvelope>(data);
 		const topic = message.topic;
 
-		console.log(`[RTServer] Received message type="${message.type}" topic="${topic}"`);
+		console.log(
+			`[RTServer] Received message type="${message.type}" topic="${topic}"`,
+		);
 
 		// Find matching handler
 		for (const { pattern, handlers } of this.handlers) {
@@ -152,14 +154,19 @@ export class RTServer {
 	): Promise<void> {
 		const { topic, connectionId } = context;
 
-		console.log(`[RTServer] invokeHandler: type="${message.type}", payload=`, message.payload);
+		console.log(
+			`[RTServer] invokeHandler: type="${message.type}", payload=`,
+			message.payload,
+		);
 
 		// Handle join/init
 		if (
 			message.type === "command" &&
 			(message.payload as { action?: string }).action === "join"
 		) {
-			console.log(`[RTServer] Adding subscription for ${connectionId} to topic="${topic}"`);
+			console.log(
+				`[RTServer] Adding subscription for ${connectionId} to topic="${topic}"`,
+			);
 			this.addSubscription(connectionId, topic);
 			if (handlers.init) {
 				await handlers.init(message, context);
@@ -221,11 +228,15 @@ export class RTServer {
 			},
 			broadcast: <T>(data: T) => {
 				const subscribers = this.subscriptions.get(topic);
-				console.log(`[RTServer] Broadcasting to topic="${topic}", subscribers: ${subscribers ? Array.from(subscribers).join(', ') : 'none'}`);
+				console.log(
+					`[RTServer] Broadcasting to topic="${topic}", subscribers: ${subscribers ? Array.from(subscribers).join(", ") : "none"}`,
+				);
 				if (subscribers) {
 					const message = this.messageFactory.event(topic, data);
 					const encoded = this.serializer.encode(message);
-					console.log(`[RTServer] Sending to ${subscribers.size} subscriber(s)`);
+					console.log(
+						`[RTServer] Sending to ${subscribers.size} subscriber(s)`,
+					);
 					for (const subConnectionId of subscribers) {
 						console.log(`[RTServer] Sending to ${subConnectionId}`);
 						this.transport.send(subConnectionId, encoded);

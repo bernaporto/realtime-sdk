@@ -1,0 +1,15 @@
+{
+  "name": "@realtime-examples/project-board",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Project board example demonstrating multi-entity real-time synchronization",
+  "scripts": {
+    "dev": "concurrently \"pnpm --filter @project-board/backend dev\" \"pnpm --filter @project-board/frontend dev\"",
+    "dev:backend": "pnpm --filter @project-board/backend dev",
+    "dev:frontend": "pnpm --filter @project-board/frontend dev",
+    "build": "pnpm --filter './apps/**' run build"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

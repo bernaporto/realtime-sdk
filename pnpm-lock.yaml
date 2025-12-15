@@ -12,6 +12,56 @@ importers:
         specifier: ^2.3.8
         version: 2.3.8
 
+  examples/project-board:
+    devDependencies:
+      concurrently:
+        specifier: ^9.1.2
+        version: 9.2.1
+
+  examples/project-board/apps/backend:
+    dependencies:
+      '@realtime-sdk/server':
+        specifier: workspace:*
+        version: link:../../../../packages/server
+    devDependencies:
+      '@types/node':
+        specifier: ^22.19.3
+        version: 22.19.3
+      tsx:
+        specifier: ^4.21.0
+        version: 4.21.0
+      typescript:
+        specifier: ^5.9.3
+        version: 5.9.3
+
+  examples/project-board/apps/frontend:
+    dependencies:
+      '@realtime-sdk/client':
+        specifier: workspace:*
+        version: link:../../../../packages/client
+      react:
+        specifier: ^19.2.3
+        version: 19.2.3
+      react-dom:
+        specifier: ^19.2.3
+        version: 19.2.3(react@19.2.3)
+    devDependencies:
+      '@types/react':
+        specifier: ^19.2.7
+        version: 19.2.7
+      '@types/react-dom':
+        specifier: ^19.2.3
+        version: 19.2.3(@types/react@19.2.7)
+      '@vitejs/plugin-react':
+        specifier: ^5.1.2
+        version: 5.1.2(vite@7.3.0(@types/node@22.19.3)(tsx@4.21.0))
+      typescript:
+        specifier: ^5.9.3
+        version: 5.9.3
+      vite:
+        specifier: ^7.3.0
+        version: 7.3.0(@types/node@22.19.3)(tsx@4.21.0)
+
   examples/todo-app:
     devDependencies:
       concurrently:
