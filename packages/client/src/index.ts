@@ -1,10 +1,15 @@
 // Client
 
-// Re-export commonly used types from core
 export type {
   ConnectionState,
   Serializer,
   Transport,
+} from "@realtime-sdk/core";
+// Re-export commonly used types from core
+export {
+  JsonSerializer,
+  WebSocketDriver,
+  type WebSocketDriverConfig,
 } from "@realtime-sdk/core";
 // Auth
 export {
@@ -14,7 +19,6 @@ export {
 export {
   type AuthProvider,
   ClientChannel,
-  RTClient,
   type RTClientAuthConfig,
   type RTClientConfig,
   type RTClientStateConfig,
@@ -47,3 +51,6 @@ export {
   type StateManagerConfig,
   setByPath,
 } from "./state";
+
+import { RTClient } from './client';
+export default RTClient;

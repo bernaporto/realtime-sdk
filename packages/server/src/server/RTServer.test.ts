@@ -1,7 +1,7 @@
 import { JsonSerializer } from "@realtime-sdk/core";
 import { beforeEach, describe, expect, it } from "vitest";
+import { MockServerTransport } from "../transports";
 import { RTServer } from "./RTServer";
-import { MockServerTransport } from "./transports";
 
 describe("RTServer", () => {
   let transport: MockServerTransport;

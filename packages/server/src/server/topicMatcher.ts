@@ -1,4 +1,4 @@
-import type { TopicParams } from "./types";
+import type { TopicParams } from "../types";
 
 /**
  * Matches a topic pattern against an actual topic.

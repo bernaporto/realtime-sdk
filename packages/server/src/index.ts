@@ -11,15 +11,12 @@ export {
   JWTAuthProvider,
   type JWTAuthProviderConfig,
 } from "./auth";
-export {
-  type AuthProvider,
-  RTServer,
-  type RTServerAuthConfig,
-  type RTServerConfig,
-  type RTServerTransportConfig,
-} from "./RTServer";
-// Utilities
-export { extractPatternParams, matchTopic } from "./topicMatcher";
+export type {
+  AuthProvider,
+  RTServerAuthConfig,
+  RTServerConfig,
+  RTServerTransportConfig,
+} from "./server";
 // Transports
 export {
   MockServerTransport,
@@ -34,3 +31,7 @@ export type {
   ServerTransport,
   TopicParams,
 } from "./types";
+
+
+import { RTServer } from './server';
+export default RTServer;
