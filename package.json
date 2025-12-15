@@ -8,8 +8,7 @@
 		"test": "pnpm -r run test",
 		"lint": "pnpm biome lint .",
 		"format": "pnpm biome format . --write",
-		"typecheck": "pnpm -r run typecheck",
-		"postinstall": "pnpm build"
+		"typecheck": "pnpm -r run typecheck"
 	},
 	"keywords": [],
 	"author": "",
