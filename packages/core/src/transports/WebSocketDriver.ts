@@ -5,24 +5,24 @@ type VoidCallback = () => void;
 type CloseCallback = (reason?: string) => void;
 type ErrorCallback = (error: Error) => void;
 
-export interface WebSocketTransportConfig extends TransportConfig {
+export interface WebSocketDriverConfig extends TransportConfig {
 	/** Reconnect automatically on unexpected close. Handled by Connection, not transport. */
 	binaryType?: "blob" | "arraybuffer";
 }
 
 /**
- * WebSocket transport implementation.
+ * WebSocket driver implementation.
  * Works in both browser (native WebSocket) and Node.js (requires 'ws' package or Node 22+).
  */
-export class WebSocketTransport implements Transport {
-	private config: WebSocketTransportConfig;
+export class WebSocketDriver implements Transport {
+	private config: WebSocketDriverConfig;
 	private socket: WebSocket | null = null;
 	private messageCallbacks: MessageCallback[] = [];
 	private openCallbacks: VoidCallback[] = [];
 	private closeCallbacks: CloseCallback[] = [];
 	private errorCallbacks: ErrorCallback[] = [];
 
-	constructor(config: WebSocketTransportConfig) {
+	constructor(config: WebSocketDriverConfig) {
 		this.config = config;
 	}
 

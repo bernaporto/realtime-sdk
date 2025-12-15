@@ -23,8 +23,8 @@ export { extractPatternParams, matchTopic } from "./topicMatcher";
 // Transports
 export {
   MockServerTransport,
-  WebSocketServerTransport,
-  type WebSocketServerTransportConfig,
+  WebSocketServerDriver,
+  type WebSocketServerDriverConfig,
 } from "./transports";
 // Types
 export type {

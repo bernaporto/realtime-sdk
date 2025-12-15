@@ -6,7 +6,7 @@ import {
 } from "@realtime-sdk/core";
 import { JWTAuthProvider } from "./auth";
 import { matchTopic } from "./topicMatcher";
-import { WebSocketServerTransport } from "./transports";
+import { WebSocketServerDriver } from "./transports";
 import type {
   ChannelHandlers,
   HandlerContext,
@@ -53,7 +53,7 @@ export class RTServer {
 
   // Static exports for convenience
   static JsonSerializer = JsonSerializer;
-  static WebSocketDriver = WebSocketServerTransport;
+  static WebSocketDriver = WebSocketServerDriver;
   static JWTAuthProvider = JWTAuthProvider;
 
   /**

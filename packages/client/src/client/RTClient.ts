@@ -9,7 +9,7 @@ import {
   type LifecycleHandlers,
   type Serializer,
   type Transport,
-  WebSocketTransport,
+  WebSocketDriver,
 } from "@realtime-sdk/core";
 import { JWTAuthProvider } from "../auth";
 import {
@@ -18,6 +18,8 @@ import {
   InMemoryStateAdapter,
   StateManager,
 } from "../state";
+
+export type { AuthProvider };
 
 export interface RTClientAuthConfig {
   provider?: AuthProvider;
@@ -50,7 +52,7 @@ export class RTClient {
   private defaultStateConfig: RTClientStateConfig;
 
   // Static exports for convenience
-  static WebSocketDriver = WebSocketTransport;
+  static WebSocketDriver = WebSocketDriver;
   static JsonSerializer = JsonSerializer;
   static InMemoryStateAdapter = InMemoryStateAdapter;
   static ConflictResolution = ConflictResolution;

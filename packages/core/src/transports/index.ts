@@ -8,6 +8,6 @@ export {
   type TransportNegotiatorConfig,
 } from "./TransportNegotiator";
 export {
-  WebSocketTransport,
-  type WebSocketTransportConfig,
-} from "./WebSocketTransport";
+  WebSocketDriver,
+  type WebSocketDriverConfig,
+} from "./WebSocketDriver";

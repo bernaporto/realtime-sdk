@@ -10,7 +10,7 @@ type MessageCallback = (
 ) => void;
 type ErrorCallback = (error: Error, connectionId?: string) => void;
 
-export interface WebSocketServerTransportConfig {
+export interface WebSocketServerDriverConfig {
   /** Port to listen on. */
   port: number;
   /** Host to bind to. Defaults to '0.0.0.0'. */
@@ -31,11 +31,11 @@ export interface WebSocketServerTransportConfig {
 }
 
 /**
- * WebSocket server transport for Node.js.
+ * WebSocket server driver for Node.js.
  * Uses the 'ws' library to provide WebSocket server functionality.
  */
-export class WebSocketServerTransport implements ServerTransport {
-  private config: WebSocketServerTransportConfig;
+export class WebSocketServerDriver implements ServerTransport {
+  private config: WebSocketServerDriverConfig;
   private wss: WebSocketServer | null = null;
   private connections = new Map<string, WebSocket>();
   private connectionCounter = 0;
@@ -46,7 +46,7 @@ export class WebSocketServerTransport implements ServerTransport {
   private messageCallbacks: MessageCallback[] = [];
   private errorCallbacks: ErrorCallback[] = [];
 
-  constructor(config: WebSocketServerTransportConfig) {
+  constructor(config: WebSocketServerDriverConfig) {
     this.config = {
       host: "0.0.0.0",
       path: "/",

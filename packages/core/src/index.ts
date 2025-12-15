@@ -48,8 +48,8 @@ export {
   TransportNegotiationError,
   TransportNegotiator,
   type TransportNegotiatorConfig,
-  WebSocketTransport,
-  type WebSocketTransportConfig,
+  WebSocketDriver,
+  type WebSocketDriverConfig,
 } from "./transports";
 
 // Types
