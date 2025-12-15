@@ -21,26 +21,36 @@ export const client = new RTClient({
 	},
 	state: {
 		adapter: new InMemoryStateAdapter(),
-		conflictResolution: ConflictResolution.LastWriteWins(),
+		conflictResolution: ConflictResolution.LastWriteWins,
 		// ...other state options
 	},
 });
 
-/* workflow/context/tool.context.tsx */
-const ToolContext = React.createContext(null);
+/* app.tsx */
+import { RTClientProvider } from "realtime-sdk/client";
+import { client } from "./client";
 
-export const ToolProvider = ({ children }) => {
-	const channel = client.useChannel(
-		`project/${projectId}/workflow/${workflowId}/tool/${toolId}`,
-	);
-
+export const App = ({ children }) => {
 	return (
-		<ToolContext.Provider value={{ channel }}>{children}</ToolContext.Provider>
+		<RTClientProvider client={client}>
+			{children}
+		</RTClientProvider>
 	);
 };
 
-export const useToolContext = () => {
-	return React.useContext(ToolContext);
+/* workflow/context/tool.context.tsx */
+import { ChannelProvider, useChannelContext, useSelected } from "realtime-sdk/client";
+
+export const ToolProvider = ({ projectId, workflowId, toolId, children }) => {
+	return (
+		<ChannelProvider topic={`project/${projectId}/workflow/${workflowId}/tool/${toolId}`}>
+			{children}
+		</ChannelProvider>
+	);
+};
+
+export const useToolChannel = () => {
+	return useChannelContext();
 };
 
 /* workflow/page/tool.page.tsx */
@@ -55,10 +65,12 @@ export const ToolPage = () => {
 };
 
 /* workflow/components/some-component.tsx */
+import { useSelected, useChannelContext } from "realtime-sdk/client";
+
 export const Component = ({ path }) => {
-	const { channel } = useToolContext();
+	const channel = useChannelContext();
 	// path: `{artifactType}.{artifactId}.{deep}.{path}.{to}.{property}`
-	const value = channel.state.useSelected(path);
+	const value = useSelected(path);
 
 	const handleChange = (next) => {
 		channel.sendUpdate({ path, value: next });

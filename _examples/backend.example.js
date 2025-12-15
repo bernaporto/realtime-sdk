@@ -1,28 +1,30 @@
-import RTServer, { JsonSerializer, JWTAuthProvider, WebSocketDriver } from "realtime-sdk/server";
+import RTServer, { JsonSerializer, JWTAuthProvider, WebSocketServerDriver } from "realtime-sdk/server";
 import { db } from "./database";
 
 /* BACKEND */
 const server = new RTServer({
 	auth: {
-		provider: new JWTAuthProvider({ token }),
+		provider: new JWTAuthProvider({ secret: "your-secret" }),
 		// ...other auth options
 	},
 	transport: {
-		driver: new WebSocketDriver({ port: 8080 }),
+		driver: new WebSocketServerDriver({ port: 8080 }),
 		serializer: new JsonSerializer(),
 		// ...other transport options
 	},
 	lifecycle: {
+		onClientConnect: (connectionId) => {
+			/* custom logic */
+		},
+		onClientDisconnect: (connectionId, reason) => {
+			/* custom logic */
+		},
 		onError: (error, context) => {
 			/* custom logic */
 		},
 		// ...other lifecycle handlers
 	},
-	instrumentation: {
-		adapter: new CustomOpenTelemetryAdapter(),
-		// ...other instrumentation options
-	},
-	// ...other top-level options
+	// instrumentation: { ... } // Not yet implemented
 });
 
 server.on("project/:projectId/workflow/:workflowId/tool/:toolId", {
@@ -43,15 +45,16 @@ server.on("project/:projectId/workflow/:workflowId/tool/:toolId", {
 			context.reply(result.data);
 		}
 	},
-	update: async (event, context) => {
+	update: async (message, context) => {
 		const { projectId, workflowId, toolId } = context.params;
+		const { path, value } = message.payload;
 
 		const result = await db.updateToolState(
 			projectId,
 			workflowId,
 			toolId,
-			event.data.path,
-			event.data.value,
+			path,
+			value,
 		);
 
 		if (!result.success) {
@@ -62,8 +65,16 @@ server.on("project/:projectId/workflow/:workflowId/tool/:toolId", {
 			});
 		} else {
 			// Broadcast update to all clients on the channel
-			context.broadcast({ ...event, data: result.data });
+			context.broadcast(result.data);
 		}
 	},
+	leave: async (message, context) => {
+		// Optional: handle client leaving the channel
+	},
 	// ...add more event handlers as needed
+});
+
+// Start the server
+server.listen().then(() => {
+	console.log("Server listening on port 8080");
 });
