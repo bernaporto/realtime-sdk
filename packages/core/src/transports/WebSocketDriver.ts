@@ -47,7 +47,7 @@ export class WebSocketDriver implements Transport {
 					for (const [key, value] of Object.entries(headers)) {
 						params.append(key, value);
 					}
-					const separator = url.includes('?') ? '&' : '?';
+					const separator = url.includes("?") ? "&" : "?";
 					url = `${url}${separator}${params.toString()}`;
 				}
 

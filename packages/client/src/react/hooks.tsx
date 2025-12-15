@@ -7,11 +7,7 @@ import {
 	useMemo,
 	useState,
 } from "react";
-import type {
-	ClientChannel,
-	RTClient,
-	RTClientStateConfig,
-} from "../client";
+import type { ClientChannel, RTClient, RTClientStateConfig } from "../client";
 
 // ============================================================================
 // Connection Context
@@ -149,8 +145,8 @@ export function useChannelWithState<T = unknown>(
 	const channel = useChannel<T>(topic, options);
 
 	function useSelected<V = unknown>(path: string) {
-		return useChannelState<T, V>(channel, path)
-	};
+		return useChannelState<T, V>(channel, path);
+	}
 	const useState = () => useChannelState<T, T>(channel);
 
 	return {
