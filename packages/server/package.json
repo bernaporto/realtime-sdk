@@ -16,9 +16,12 @@
 	"license": "ISC",
 	"packageManager": "pnpm@10.16.1",
 	"dependencies": {
-		"@realtime-sdk/core": "workspace:*"
+		"@realtime-sdk/core": "workspace:*",
+		"ws": "^8.18.0"
 	},
 	"devDependencies": {
+		"@types/node": "^22.10.2",
+		"@types/ws": "^8.5.13",
 		"tsx": "^4.21.0",
 		"typescript": "^5.9.3",
 		"vitest": "^4.0.15"

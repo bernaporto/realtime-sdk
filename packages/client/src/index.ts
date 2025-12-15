@@ -6,6 +6,11 @@ export type {
   Serializer,
   Transport,
 } from "@realtime-sdk/core";
+// Auth
+export {
+  JWTAuthProvider,
+  type JWTAuthProviderConfig,
+} from "./auth";
 export {
   type AuthProvider,
   ClientChannel,

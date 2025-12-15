@@ -10,6 +10,7 @@ import {
   type Transport,
   WebSocketTransport,
 } from "@realtime-sdk/core";
+import { JWTAuthProvider } from "../auth";
 import {
   ConflictResolution,
   type ConflictResolver,
@@ -56,6 +57,7 @@ export class RTClient {
   static JsonSerializer = JsonSerializer;
   static InMemoryStateAdapter = InMemoryStateAdapter;
   static ConflictResolution = ConflictResolution;
+  static JWTAuthProvider = JWTAuthProvider;
 
   constructor(config: RTClientConfig) {
     this.defaultStateConfig = config.state ?? {};

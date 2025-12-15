@@ -6,6 +6,11 @@ export {
   type MessageEnvelope,
   type Serializer,
 } from "@realtime-sdk/core";
+// Auth
+export {
+  JWTAuthProvider,
+  type JWTAuthProviderConfig,
+} from "./auth";
 export {
   type AuthProvider,
   RTServer,
@@ -16,7 +21,11 @@ export {
 // Utilities
 export { extractPatternParams, matchTopic } from "./topicMatcher";
 // Transports
-export { MockServerTransport } from "./transports";
+export {
+  MockServerTransport,
+  WebSocketServerTransport,
+  type WebSocketServerTransportConfig,
+} from "./transports";
 // Types
 export type {
   ChannelHandlers,

@@ -1,11 +1,12 @@
 import {
-  generateId,
   JsonSerializer,
   type MessageEnvelope,
   MessageFactory,
   type Serializer,
 } from "@realtime-sdk/core";
+import { JWTAuthProvider } from "./auth";
 import { matchTopic } from "./topicMatcher";
+import { WebSocketServerTransport } from "./transports";
 import type {
   ChannelHandlers,
   HandlerContext,
@@ -56,7 +57,10 @@ export class RTServer {
   private connectionTopics = new Map<string, Set<string>>(); // connectionId -> topics
   private messageFactory: MessageFactory;
 
+  // Static exports for convenience
   static JsonSerializer = JsonSerializer;
+  static WebSocketDriver = WebSocketServerTransport;
+  static JWTAuthProvider = JWTAuthProvider;
 
   constructor(config: RTServerConfig) {
     this.transport = config.transport.driver;
