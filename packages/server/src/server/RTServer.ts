@@ -4,16 +4,16 @@ import {
   MessageFactory,
   type Serializer,
 } from "@realtime-sdk/core";
-import { JWTAuthProvider } from "./auth";
-import { matchTopic } from "./topicMatcher";
-import { WebSocketServerDriver } from "./transports";
+import { JWTAuthProvider } from "../auth";
+import { WebSocketServerDriver } from "../transports";
 import type {
   ChannelHandlers,
   HandlerContext,
   ServerLifecycleHandlers,
   ServerTransport,
   TopicParams,
-} from "./types";
+} from "../types";
+import { matchTopic } from "./topicMatcher";
 
 export interface RTServerAuthConfig {
   provider?: AuthProvider;
@@ -68,7 +68,7 @@ export class RTServer {
       }
 
       const authValue = Array.isArray(authHeader) ? authHeader[0] : authHeader;
-      const token = authValue.replace(/^Bearer\s+/i, '');
+      const token = authValue.replace(/^Bearer\s+/i, "");
 
       return await provider.validateToken(token);
     };

@@ -1,4 +1,4 @@
-import type { AuthProvider } from "../RTServer";
+import type { AuthProvider } from "../server";
 
 export interface JWTAuthProviderConfig {
   /** Secret key for validating JWT signatures. */
