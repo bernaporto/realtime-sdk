@@ -1,9 +1,9 @@
 {
-  "name": "@realtime-sdk/demo-frontend",
+  "name": "@todo-app/frontend",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "",
+  "description": "Todo app frontend client",
   "main": "index.js",
   "scripts": {
     "dev": "vite",

@@ -1,3 +1,6 @@
 packages:
+  # SDK packages
   - 'packages/*'
-  - 'demo/*'
+  # Example projects
+  - 'examples/*'
+  - 'examples/*/apps/*'

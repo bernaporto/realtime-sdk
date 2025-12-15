@@ -1,7 +1,7 @@
 {
 	"name": "realtime-sdk",
 	"version": "1.0.0",
-	"description": "",
+	"description": "A TypeScript-based realtime communication framework",
 	"main": "index.js",
 	"scripts": {
 		"build": "pnpm --filter './packages/**' run build",

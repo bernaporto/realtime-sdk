@@ -1,7 +1,7 @@
 {
-  "name": "@realtime-sdk/demo-backend",
+  "name": "@todo-app/backend",
   "version": "1.0.0",
-  "description": "",
+  "description": "Todo app backend server",
   "main": "index.js",
   "private": true,
   "type": "module",
