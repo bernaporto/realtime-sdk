@@ -5,6 +5,25 @@ export { Channel, ChannelRegistry } from "./channel";
 
 // Connection
 export { Connection, type ConnectionConfig } from "./connection";
+// Messages
+export {
+  isCommand,
+  isError,
+  isEvent,
+  isMessageEnvelope,
+  isQuery,
+  isReply,
+  isSnapshot,
+  type JsonSchema,
+  MessageFactory,
+  type MessageFactoryConfig,
+  SchemaRegistry,
+  SchemaValidationError,
+  type SchemaValidator,
+  SimpleSchemaValidator,
+  type ValidationError,
+  type ValidationResult,
+} from "./messages";
 // Middleware
 export {
   type Middleware,
@@ -12,6 +31,7 @@ export {
   type MiddlewareContext,
   type NextFunction,
 } from "./middleware";
+
 // Serializers
 export { JsonSerializer } from "./serializers";
 
