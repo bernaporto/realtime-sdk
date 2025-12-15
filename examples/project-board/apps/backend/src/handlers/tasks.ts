@@ -32,7 +32,8 @@ export const taskHandlers: ChannelHandlers = {
             priority: payload.priority ?? "medium",
             assigneeId: payload.assigneeId ?? null,
           });
-          context.broadcast({ action: "added", task });
+          // Broadcast with path/value format for automatic state sync
+          context.broadcast({ path: `tasks.${task.id}`, value: task });
         }
         break;
       }
@@ -47,7 +48,8 @@ export const taskHandlers: ChannelHandlers = {
             assigneeId: payload.assigneeId,
           });
           if (task) {
-            context.broadcast({ action: "updated", task });
+            // Broadcast with path/value format for automatic state sync
+            context.broadcast({ path: `tasks.${task.id}`, value: task });
           }
         }
         break;
@@ -60,7 +62,8 @@ export const taskHandlers: ChannelHandlers = {
             status: payload.status,
           });
           if (task) {
-            context.broadcast({ action: "moved", task });
+            // Broadcast with path/value format for automatic state sync
+            context.broadcast({ path: `tasks.${task.id}`, value: task });
           }
         }
         break;
@@ -70,7 +73,8 @@ export const taskHandlers: ChannelHandlers = {
         if (payload.taskId) {
           const deleted = db.deleteTask(projectId, payload.taskId);
           if (deleted) {
-            context.broadcast({ action: "deleted", taskId: payload.taskId });
+            // Broadcast with path/value format - null value removes the key
+            context.broadcast({ path: `tasks.${payload.taskId}`, value: null });
           }
         }
         break;

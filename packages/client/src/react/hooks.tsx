@@ -4,6 +4,7 @@ import {
 	type ReactNode,
 	useContext,
 	useEffect,
+	useLayoutEffect,
 	useMemo,
 	useState,
 } from "react";
@@ -121,15 +122,13 @@ export function useChannelState<T, V = unknown>(
 		return channel.state.get() as V | undefined;
 	});
 
-	useEffect(() => {
+	useLayoutEffect(() => {
 		if (path) {
 			// Subscribe to specific path
 			return channel.state.subscribePath<V>(path, setValue);
 		} else {
 			// Subscribe to full state
-			return channel.state.subscribe((state) =>
-				setValue(state as V | undefined),
-			);
+			return channel.state.subscribe((state) => setValue(state as V | undefined));
 		}
 	}, [channel, path]);
 

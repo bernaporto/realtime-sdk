@@ -16,6 +16,7 @@ import {
 	ConflictResolution,
 	type ConflictResolver,
 	InMemoryStateAdapter,
+	type StateAdapter,
 	StateManager,
 } from "../state";
 
@@ -30,8 +31,19 @@ export interface RTClientTransportConfig {
 	serializer?: Serializer;
 }
 
+/**
+ * Factory type for creating StateAdapter instances.
+ * Each channel will receive its own adapter instance.
+ */
+export type StateAdapterFactory<T = unknown> = new () => StateAdapter<T>;
+
 export interface RTClientStateConfig<T = unknown> {
-	adapter?: InMemoryStateAdapter<T>;
+	/**
+	 * Factory (constructor) for creating StateAdapter instances.
+	 * Each channel will get its own adapter instance.
+	 * Defaults to InMemoryStateAdapter.
+	 */
+	adapterFactory?: StateAdapterFactory<T>;
 	conflictResolution?: ConflictResolver<T>;
 }
 
@@ -108,10 +120,10 @@ export class RTClient {
 		if (!channel) {
 			const coreChannel = this.connection.channel(topic);
 			const config: RTClientStateConfig<T> = {
-				adapter:
-					stateConfig?.adapter ??
-					(this.defaultStateConfig.adapter as
-						| InMemoryStateAdapter<T>
+				adapterFactory:
+					stateConfig?.adapterFactory ??
+					(this.defaultStateConfig.adapterFactory as
+						| StateAdapterFactory<T>
 						| undefined),
 				conflictResolution:
 					stateConfig?.conflictResolution ??
@@ -146,8 +158,13 @@ export class ClientChannel<T = unknown> {
 
 	constructor(coreChannel: CoreChannel, stateConfig: RTClientStateConfig<T>) {
 		this.coreChannel = coreChannel;
+
+		// Create a new adapter instance using the factory, or default to InMemoryStateAdapter
+		const AdapterClass = stateConfig.adapterFactory ?? InMemoryStateAdapter;
+		const adapter = new AdapterClass() as StateAdapter<T>;
+
 		this.state = new StateManager<T>({
-			adapter: stateConfig.adapter ?? new InMemoryStateAdapter<T>(),
+			adapter,
 			conflictResolver: stateConfig.conflictResolution,
 		});
 

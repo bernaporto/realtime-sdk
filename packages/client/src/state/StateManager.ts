@@ -17,7 +17,7 @@ export const ConflictResolution = {
 	LastWriteWins: <T>(local: T, _remote: T): T => local,
 
 	/** Merge objects shallowly, remote takes precedence. */
-	ShallowMerge: <T extends object>(local: T, remote: T): T => ({
+	ShallowMerge: <T>(local: T, remote: T): T => ({
 		...local,
 		...remote,
 	}),
@@ -97,6 +97,14 @@ export class StateManager<T = unknown> {
 			this.pathListeners.set(path, listeners);
 		}
 		listeners.add(listener as StateListener<unknown>);
+
+		const currentState = this.adapter.get();
+		if (currentState !== undefined) {
+			const value = getByPath<V>(currentState, path);
+			if (value !== undefined) {
+				listener(value);
+			}
+		}
 
 		return () => {
 			listeners.delete(listener as StateListener<unknown>);

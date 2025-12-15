@@ -6,7 +6,8 @@ export const client = new RTClient({
     serializer: new JsonSerializer(),
   },
   state: {
-    adapter: new InMemoryStateAdapter(),
+    // Pass the constructor, not an instance - each channel gets its own adapter
+    adapterFactory: InMemoryStateAdapter,
     conflictResolution: ConflictResolution.LastWriteWins,
   },
   lifecycle: {

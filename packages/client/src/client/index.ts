@@ -6,4 +6,5 @@ export {
 	type RTClientConfig,
 	type RTClientStateConfig,
 	type RTClientTransportConfig,
+	type StateAdapterFactory,
 } from "./RTClient";

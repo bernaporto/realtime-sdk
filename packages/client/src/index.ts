@@ -23,6 +23,7 @@ export {
 	type RTClientConfig,
 	type RTClientStateConfig,
 	type RTClientTransportConfig,
+	type StateAdapterFactory,
 } from "./client";
 
 // React

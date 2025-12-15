@@ -29,6 +29,10 @@ export class InMemoryStateAdapter<T = unknown> implements StateAdapter<T> {
 
 	subscribe(listener: StateListener<T>): Unsubscribe {
 		this.listeners.add(listener);
+
+		const current = this.get();
+		if (current) listener(current);
+
 		return () => this.listeners.delete(listener);
 	}
 
