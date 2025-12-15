@@ -16,7 +16,19 @@ export {
 export { JsonSerializer } from "./serializers";
 
 // Transports
-export { MockTransport } from "./transports";
+export {
+  isWebSocketSupported,
+  isWebTransportSupported,
+  MockTransport,
+  type TransportCandidate,
+  TransportNegotiationError,
+  TransportNegotiator,
+  type TransportNegotiatorConfig,
+  WebSocketTransport,
+  type WebSocketTransportConfig,
+} from "./transports";
+
+// Types
 export * from "./types";
 
 // Utilities
