@@ -1,8 +1,9 @@
 {
 	"name": "@realtime-sdk/server",
 	"version": "1.0.0",
-	"description": "",
-	"main": "index.js",
+	"description": "Realtime SDK server for Node.js applications",
+	"main": "dist/index.js",
+	"types": "dist/index.d.ts",
 	"scripts": {
 		"build": "tsc",
 		"test": "vitest run",
@@ -10,10 +11,13 @@
 		"format": "biome format . --write",
 		"typecheck": "tsc --noEmit"
 	},
-	"keywords": [],
+	"keywords": ["realtime", "websocket", "server", "node"],
 	"author": "",
 	"license": "ISC",
 	"packageManager": "pnpm@10.16.1",
+	"dependencies": {
+		"@realtime-sdk/core": "workspace:*"
+	},
 	"devDependencies": {
 		"tsx": "^4.21.0",
 		"typescript": "^5.9.3",
