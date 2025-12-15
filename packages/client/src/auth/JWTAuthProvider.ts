@@ -1,4 +1,4 @@
-import type { AuthProvider } from "../client";
+import type { AuthProvider } from "@realtime-sdk/core";
 
 export interface JWTAuthProviderConfig {
   /** JWT token or function to retrieve it. */

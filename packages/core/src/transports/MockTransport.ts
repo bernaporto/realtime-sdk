@@ -29,7 +29,7 @@ export class MockTransport implements Transport {
 		return this._isOpen;
 	}
 
-	async open(): Promise<void> {
+	async open(_headers?: Record<string, string>): Promise<void> {
 		if (this.openError) {
 			throw this.openError;
 		}

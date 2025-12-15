@@ -23,6 +23,11 @@ export interface WebSocketServerTransportConfig {
     req: IncomingMessage;
     secure: boolean;
   }) => boolean | Promise<boolean>;
+  /** Optional authentication validator called on connection. */
+  onAuth?: (headers: Record<string, string | string[] | undefined>) => Promise<{
+    valid: boolean;
+    userId?: string;
+  }>;
 }
 
 /**
@@ -147,7 +152,27 @@ export class WebSocketServerTransport implements ServerTransport {
     this.errorCallbacks.push(callback);
   }
 
-  private handleConnection(ws: WebSocket, _req: IncomingMessage): void {
+  private async handleConnection(ws: WebSocket, req: IncomingMessage): Promise<void> {
+    // Validate auth if configured
+    if (this.config.onAuth) {
+      try {
+        const headers = req.headers as Record<string, string | string[] | undefined>;
+        const authResult = await this.config.onAuth(headers);
+
+        if (!authResult.valid) {
+          ws.close(1008, "Authentication failed");
+          return;
+        }
+
+        // Could store userId for later use
+        // (ws as any).userId = authResult.userId;
+      } catch (error) {
+        ws.close(1011, "Authentication error");
+        this.errorCallbacks.forEach((cb) => { cb(error as Error) });
+        return;
+      }
+    }
+
     // Generate unique connection ID
     const connectionId = `conn_${++this.connectionCounter}_${Date.now()}`;
     this.connections.set(connectionId, ws);

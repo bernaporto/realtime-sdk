@@ -4,7 +4,7 @@
  */
 export interface Transport {
 	/** Opens the transport connection. */
-	open(): Promise<void>;
+	open(headers?: Record<string, string>): Promise<void>;
 
 	/** Closes the transport connection. */
 	close(): Promise<void>;

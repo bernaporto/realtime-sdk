@@ -30,12 +30,28 @@ export class WebSocketTransport implements Transport {
 		return this.socket?.readyState === WebSocket.OPEN;
 	}
 
-	async open(): Promise<void> {
+	async open(headers?: Record<string, string>): Promise<void> {
 		if (this.isOpen) return;
 
 		return new Promise((resolve, reject) => {
 			try {
-				this.socket = new WebSocket(this.config.url, this.config.protocols);
+				// Note: Browser WebSocket API doesn't support custom headers
+				// Headers would need to be passed as query params or during upgrade
+				// For now, we'll attach them to a custom protocols array if needed
+				// Real implementation would require server-side coordination
+				let url = this.config.url;
+
+				// If headers are provided, append as query params (common pattern for auth)
+				if (headers && Object.keys(headers).length > 0) {
+					const params = new URLSearchParams();
+					for (const [key, value] of Object.entries(headers)) {
+						params.append(key, value);
+					}
+					const separator = url.includes('?') ? '&' : '?';
+					url = `${url}${separator}${params.toString()}`;
+				}
+
+				this.socket = new WebSocket(url, this.config.protocols);
 
 				if (this.config.binaryType) {
 					this.socket.binaryType = this.config.binaryType;

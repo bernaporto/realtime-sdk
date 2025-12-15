@@ -1,1 +1,5 @@
-export { Connection, type ConnectionConfig } from "./Connection";
+export {
+  type AuthProvider,
+  Connection,
+  type ConnectionConfig,
+} from "./Connection";

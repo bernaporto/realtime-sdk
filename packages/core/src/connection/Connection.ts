@@ -18,9 +18,15 @@ import { Backoff, sleep } from "../utils/backoff";
 import { EventEmitter } from "../utils/eventEmitter";
 import { generateId } from "../utils/id";
 
+export interface AuthProvider {
+	getToken(): Promise<string> | string;
+	getHeaderName?(): string;
+}
+
 export interface ConnectionConfig {
 	transport: Transport;
 	serializer: Serializer;
+	auth?: AuthProvider;
 	lifecycle?: LifecycleHandlers;
 	backoff?: BackoffConfig;
 	autoReconnect?: boolean;
@@ -40,6 +46,7 @@ export class Connection {
 
 	private transport: Transport;
 	private serializer: Serializer;
+	private auth?: AuthProvider;
 	private lifecycle: LifecycleHandlers;
 	private backoff: Backoff;
 	private autoReconnect: boolean;
@@ -55,6 +62,7 @@ export class Connection {
 		this.id = generateId();
 		this.transport = config.transport;
 		this.serializer = config.serializer;
+		this.auth = config.auth;
 		this.lifecycle = config.lifecycle ?? {};
 		this.backoff = new Backoff(config.backoff);
 		this.autoReconnect = config.autoReconnect ?? true;
@@ -97,7 +105,15 @@ export class Connection {
 		this.lifecycle.onConnecting?.();
 
 		try {
-			await this.transport.open();
+			// Get auth headers if provider exists
+			const headers: Record<string, string> = {};
+			if (this.auth) {
+				const token = await this.auth.getToken();
+				const headerName = this.auth.getHeaderName?.() || "Authorization";
+				headers[headerName] = token;
+			}
+
+			await this.transport.open(headers);
 			this.backoff.reset();
 			this.setState("connected");
 			this.lifecycle.onConnected?.();

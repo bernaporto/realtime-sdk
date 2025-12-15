@@ -39,12 +39,6 @@ interface RegisteredHandler {
   handlers: ChannelHandlers;
 }
 
-interface ClientSubscription {
-  connectionId: string;
-  topic: string;
-  params: TopicParams;
-}
-
 /**
  * RTServer is the main entry point for the realtime SDK on the server side.
  */
@@ -61,6 +55,24 @@ export class RTServer {
   static JsonSerializer = JsonSerializer;
   static WebSocketDriver = WebSocketServerTransport;
   static JWTAuthProvider = JWTAuthProvider;
+
+  /**
+   * Helper to create an auth callback for WebSocket transport from an AuthProvider.
+   */
+  static createAuthCallback(provider: AuthProvider) {
+    return async (headers: Record<string, string | string[] | undefined>) => {
+      const authHeader = headers.authorization || headers.Authorization;
+
+      if (!authHeader) {
+        return { valid: false };
+      }
+
+      const authValue = Array.isArray(authHeader) ? authHeader[0] : authHeader;
+      const token = authValue.replace(/^Bearer\s+/i, '');
+
+      return await provider.validateToken(token);
+    };
+  }
 
   constructor(config: RTServerConfig) {
     this.transport = config.transport.driver;

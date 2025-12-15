@@ -1,4 +1,5 @@
 import {
+  type AuthProvider,
   type BackoffConfig,
   Connection,
   type ConnectionConfig,
@@ -20,10 +21,6 @@ import {
 
 export interface RTClientAuthConfig {
   provider?: AuthProvider;
-}
-
-export interface AuthProvider {
-  getToken(): Promise<string> | string;
 }
 
 export interface RTClientTransportConfig {
@@ -65,6 +62,7 @@ export class RTClient {
     const connectionConfig: ConnectionConfig = {
       transport: config.transport.driver,
       serializer: config.transport.serializer ?? new JsonSerializer(),
+      auth: config.auth?.provider,
       lifecycle: config.lifecycle,
       backoff: config.backoff,
     };

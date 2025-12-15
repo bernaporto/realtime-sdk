@@ -4,7 +4,11 @@
 export { Channel, ChannelRegistry } from "./channel";
 
 // Connection
-export { Connection, type ConnectionConfig } from "./connection";
+export {
+  type AuthProvider,
+  Connection,
+  type ConnectionConfig,
+} from "./connection";
 // Messages
 export {
   isCommand,
