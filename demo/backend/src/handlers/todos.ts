@@ -9,12 +9,14 @@ interface TodoPayload {
 
 export const todoHandlers: ChannelHandlers = {
   init: async (_message, context) => {
+    console.log("[HANDLER] init called for listId:", context.params.listId);
     const { listId } = context.params;
     const state = db.getTodos(listId);
     context.reply(state);
   },
 
   update: async (message, context) => {
+    console.log("[HANDLER] update called with message:", JSON.stringify(message, null, 2));
     const { listId } = context.params;
     const payload = message.payload as TodoPayload;
 
@@ -22,6 +24,7 @@ export const todoHandlers: ChannelHandlers = {
       case "add": {
         if (payload.text) {
           const todo = db.addTodo(listId, payload.text);
+          console.log("[HANDLER] Broadcasting added todo:", todo);
           context.broadcast({ action: "added", todo });
         }
         break;

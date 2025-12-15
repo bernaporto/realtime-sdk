@@ -188,6 +188,7 @@ export class Connection {
 	): Promise<void> {
 		try {
 			const message = this.serializer.decode<MessageEnvelope>(data);
+			console.log(`[Connection] Received message type="${message.type}" topic="${message.topic}"`);
 
 			const context: MiddlewareContext = {
 				direction: "inbound",
@@ -204,7 +205,9 @@ export class Connection {
 	}
 
 	private async sendMessage(message: Message): Promise<void> {
+		console.log(`[Connection] sendMessage called, isConnected=${this.isConnected}, state=${this._state}`);
 		if (!this.isConnected) {
+			console.error(`[Connection] Cannot send - not connected!`);
 			throw new Error("Cannot send message: not connected");
 		}
 
@@ -216,6 +219,7 @@ export class Connection {
 		await this.outboundMiddleware.execute(message, context);
 
 		const data = this.serializer.encode(message);
+		console.log(`[Connection] Sending message type="${message.type}" to transport`);
 		this.transport.send(data);
 	}
 

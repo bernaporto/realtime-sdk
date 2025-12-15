@@ -62,6 +62,7 @@ export class ChannelRegistry {
 	/** Routes a message to the appropriate channel. */
 	routeMessage(topic: string, message: Message): void {
 		const channel = this.channels.get(topic);
+		console.log(`[ChannelRegistry] Routing message to topic="${topic}", channel found: ${!!channel}`);
 		if (channel) {
 			channel.handleMessage(message);
 		}

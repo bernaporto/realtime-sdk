@@ -38,10 +38,15 @@ export function TodoList({ listId }: TodoListProps) {
   // Listen for broadcast events
   useEffect(() => {
     const unsubscribe = channel.subscribe((message) => {
+      console.log("[TodoList] Received message:", message);
       const msg = message as { type: string; payload: BroadcastPayload };
-      if (msg.type !== "event") return;
+      if (msg.type !== "event") {
+        console.log("[TodoList] Ignoring non-event message type:", msg.type);
+        return;
+      }
       
       const payload = msg.payload;
+      console.log("[TodoList] Processing event payload:", payload);
       
       switch (payload.action) {
         case "added":

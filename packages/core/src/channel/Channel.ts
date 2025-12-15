@@ -52,6 +52,7 @@ export class Channel implements IChannel {
 	async join(): Promise<void> {
 		if (this._isJoined) return;
 
+		console.log(`[Channel ${this.topic}] Sending join command`);
 		this.deps.send({
 			type: "command",
 			topic: this.topic,
@@ -141,6 +142,7 @@ export class Channel implements IChannel {
 
 	/** Called by Connection when a message arrives for this channel. */
 	handleMessage(message: MessageEnvelope): void {
+		console.log(`[Channel ${this.topic}] handleMessage called with type="${message.type}"`);
 		// Handle replies to pending requests
 		if (
 			(message.type === "reply" || message.type === "error") &&
