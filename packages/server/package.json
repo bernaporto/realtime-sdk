@@ -2,8 +2,15 @@
 	"name": "@realtime-sdk/server",
 	"version": "1.0.0",
 	"description": "Realtime SDK server for Node.js applications",
+	"type": "module",
 	"main": "dist/index.js",
 	"types": "dist/index.d.ts",
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"import": "./dist/index.js"
+		}
+	},
 	"scripts": {
 		"build": "tsc",
 		"test": "vitest run",
@@ -12,7 +19,7 @@
 		"typecheck": "tsc --noEmit"
 	},
 	"keywords": ["realtime", "websocket", "server", "node"],
-	"author": "",
+	"author": "Bernardo Porto",
 	"license": "ISC",
 	"packageManager": "pnpm@10.16.1",
 	"dependencies": {

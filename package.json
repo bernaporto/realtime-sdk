@@ -4,11 +4,11 @@
 	"description": "",
 	"main": "index.js",
 	"scripts": {
-		"build": "pnpm -r run build",
-		"test": "pnpm -r run test",
+		"build": "pnpm --filter './packages/**' run build",
+		"test": "pnpm --filter './packages/**' run test",
+		"typecheck": "pnpm --filter './packages/**' run typecheck",
 		"lint": "pnpm biome lint .",
-		"format": "pnpm biome format . --write",
-		"typecheck": "pnpm -r run typecheck"
+		"format": "pnpm biome format . --write"
 	},
 	"keywords": [],
 	"author": "",

@@ -2,15 +2,24 @@
 	"name": "@realtime-sdk/core",
 	"version": "1.0.0",
 	"description": "Realtime SDK core library",
-	"main": "src/index.ts",
+	"type": "module",
+	"main": "dist/index.js",
+	"types": "dist/index.d.ts",
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"import": "./dist/index.js"
+		}
+	},
 	"scripts": {
+		"build": "tsc",
 		"test": "vitest run",
 		"lint": "biome lint .",
 		"format": "biome format . --write",
 		"typecheck": "tsc --noEmit"
 	},
 	"keywords": ["realtime", "websocket", "pubsub"],
-	"author": "",
+	"author": "Bernardo Porto",
 	"license": "ISC",
 	"packageManager": "pnpm@10.16.1",
 	"devDependencies": {
