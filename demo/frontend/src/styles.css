@@ -35,6 +35,16 @@ header h1 {
   font-size: 14px;
 }
 
+.user-id {
+  background: #e3f2fd;
+  color: #1976d2;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-family: monospace;
+  font-size: 12px;
+  cursor: help;
+}
+
 .status-indicator {
   width: 10px;
   height: 10px;

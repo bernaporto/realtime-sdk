@@ -93,6 +93,11 @@ export class RTClient {
 		return this.connection.isConnected;
 	}
 
+	/** Gets the unique client/connection ID. */
+	get id(): string {
+		return this.connection.id;
+	}
+
 	/** Gets or creates a channel with state management. */
 	channel<T = unknown>(
 		topic: string,

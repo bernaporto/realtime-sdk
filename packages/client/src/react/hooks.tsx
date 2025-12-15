@@ -64,6 +64,7 @@ export function useConnection() {
 
 	return {
 		state,
+		clientId: client.id,
 		isConnected: state === "connected",
 		isConnecting: state === "connecting",
 		isReconnecting: state === "reconnecting",
