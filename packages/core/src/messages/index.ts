@@ -3,6 +3,7 @@ export {
 	isError,
 	isEvent,
 	isMessageEnvelope,
+	isPresence,
 	isQuery,
 	isReply,
 	isSnapshot,

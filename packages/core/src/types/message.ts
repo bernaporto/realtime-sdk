@@ -19,7 +19,7 @@ export interface MessageMeta {
  * Base message envelope that wraps all messages in the system.
  */
 export interface MessageEnvelope<T = unknown> {
-	type: "event" | "command" | "query" | "snapshot" | "reply" | "error";
+	type: "event" | "command" | "query" | "snapshot" | "reply" | "error" | "presence";
 	topic: string;
 	payload: T;
 	meta: MessageMeta;
@@ -71,10 +71,37 @@ export interface ErrorMessage
 	replyTo?: string;
 }
 
+/**
+ * Presence action types.
+ */
+export type PresenceAction = "enter" | "leave" | "update" | "sync";
+
+/**
+ * Presence member data.
+ */
+export interface PresenceMember<T = unknown> {
+	clientId: string;
+	data?: T;
+	enteredAt: number;
+	updatedAt: number;
+}
+
+/**
+ * Presence: Presence state changes (enter, leave, update, sync).
+ */
+export interface PresenceMessage<T = unknown> extends MessageEnvelope<{
+	action: PresenceAction;
+	member?: PresenceMember<T>;
+	members?: PresenceMember<T>[];
+}> {
+	type: "presence";
+}
+
 export type Message<T = unknown> =
 	| Event<T>
 	| Command<T>
 	| Query<T>
 	| Snapshot<T>
 	| Reply<T>
-	| ErrorMessage;
+	| ErrorMessage
+	| PresenceMessage<T>;

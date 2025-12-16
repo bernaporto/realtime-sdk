@@ -4,6 +4,9 @@ import type {
 	Event,
 	MessageEnvelope,
 	MessageMeta,
+	PresenceAction,
+	PresenceMember,
+	PresenceMessage,
 	Query,
 	Reply,
 	Snapshot,
@@ -112,6 +115,27 @@ export class MessageFactory {
 			meta: this.createMeta(meta),
 		};
 	}
+
+	presence<T>(
+		topic: string,
+		action: PresenceAction,
+		options?: {
+			member?: PresenceMember<T>;
+			members?: PresenceMember<T>[];
+		},
+		meta?: Partial<MessageMeta>,
+	): PresenceMessage<T> {
+		return {
+			type: "presence",
+			topic,
+			payload: {
+				action,
+				member: options?.member,
+				members: options?.members,
+			},
+			meta: this.createMeta(meta),
+		};
+	}
 }
 
 /**
@@ -123,7 +147,7 @@ export function isMessageEnvelope(value: unknown): value is MessageEnvelope {
 	const msg = value as Record<string, unknown>;
 	return (
 		typeof msg.type === "string" &&
-		["event", "command", "query", "snapshot", "reply", "error"].includes(
+		["event", "command", "query", "snapshot", "reply", "error", "presence"].includes(
 			msg.type,
 		) &&
 		typeof msg.topic === "string" &&
@@ -147,3 +171,5 @@ export const isReply = (msg: MessageEnvelope): msg is Reply =>
 	msg.type === "reply";
 export const isError = (msg: MessageEnvelope): msg is ErrorMessage =>
 	msg.type === "error";
+export const isPresence = (msg: MessageEnvelope): msg is PresenceMessage =>
+	msg.type === "presence";

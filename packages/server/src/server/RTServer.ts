@@ -2,9 +2,11 @@ import {
 	JsonSerializer,
 	type MessageEnvelope,
 	MessageFactory,
+	type PresenceMember,
 	type Serializer,
 } from "@realtime-sdk/core";
 import { JWTAuthProvider } from "../auth";
+import { PresenceManager } from "../presence";
 import { WebSocketServerDriver } from "../transports";
 import type {
 	ChannelHandlers,
@@ -50,6 +52,7 @@ export class RTServer {
 	private subscriptions = new Map<string, Set<string>>(); // topic -> connectionIds
 	private connectionTopics = new Map<string, Set<string>>(); // connectionId -> topics
 	private messageFactory: MessageFactory;
+	private presenceManager = new PresenceManager();
 
 	// Static exports for convenience
 	static JsonSerializer = JsonSerializer;
@@ -179,11 +182,38 @@ export class RTServer {
 			message.type === "command" &&
 			(message.payload as { action?: string }).action === "leave"
 		) {
+			// Also leave presence when leaving the channel
+			this.handlePresenceLeave(connectionId, topic);
 			this.removeSubscription(connectionId, topic);
 			if (handlers.leave) {
 				await handlers.leave(message, context);
 			}
 			return;
+		}
+
+		// Handle presence commands
+		if (message.type === "command") {
+			const payload = message.payload as { action?: string; data?: unknown };
+			
+			if (payload.action === "presence:enter") {
+				this.handlePresenceEnter(connectionId, topic, payload.data);
+				return;
+			}
+			
+			if (payload.action === "presence:leave") {
+				this.handlePresenceLeave(connectionId, topic);
+				return;
+			}
+			
+			if (payload.action === "presence:update") {
+				this.handlePresenceUpdate(connectionId, topic, payload.data);
+				return;
+			}
+			
+			if (payload.action === "presence:sync") {
+				this.handlePresenceSync(connectionId, topic);
+				return;
+			}
 		}
 
 		// Handle update (command with data)
